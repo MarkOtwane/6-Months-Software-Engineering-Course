@@ -1,0 +1,10 @@
+rank(ts_backfill(operating_income, 60) / cap) | INDUSTRY | 4
+-rank((ts_backfill(operating_income, 60) - ts_backfill(cashflow_op, 60)) / ts_backfill(assets, 60)) | SUBINDUSTRY | 4
+-rank(ts_backfill(assets, 60) / ts_delay(ts_backfill(assets, 60), 252)) | INDUSTRY | 4
+rank(ts_delay(close, 21) / ts_delay(close, 252)) | SECTOR | 8
+rank(-ts_sum(returns, 5)) * rank(adv20 / volume) | SUBINDUSTRY | 4
+-rank(ts_std_dev(returns, 60)) | SECTOR | 8
+rank(ts_mean(abs(returns) / (volume * vwap), 20)) | INDUSTRY | 8
+rank(ts_backfill(implied_volatility_call_120, 20) - ts_backfill(implied_volatility_put_120, 20)) | MARKET | 8
+-rank(ts_backfill(implied_volatility_call_120, 20) / ts_backfill(historical_volatility_120, 20)) | SECTOR | 8
+rank(ts_mean(ts_backfill(scl12_sentiment, 20), 5) - ts_mean(ts_backfill(scl12_sentiment, 20), 60)) | MARKET | 8
