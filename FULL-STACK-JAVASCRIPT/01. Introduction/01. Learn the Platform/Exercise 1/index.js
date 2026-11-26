@@ -9,3 +9,5 @@ function setTheme(theme){
         root.style.setProperty('--title-color', '#D5D4D8');
     }
 }
+// call the function
+setTheme('light')
